@@ -68,10 +68,16 @@ const commands = {
 
 // Categories and technologies transcribed from the CV's Habilidades section.
 const skillGroups = [
-  { title: 'Programación y scripting', skills: ['Python', 'Bash', 'Java', 'JavaScript', 'TypeScript', 'Dart', 'SQL'], icon: '<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-12-2 14"/>' },
-  { title: 'Sistemas y herramientas', skills: ['Linux', 'Docker', 'Git', 'GitHub Actions', 'Wireshark'], icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/>' },
-  { title: 'Desarrollo de aplicaciones', skills: ['Node.js', 'React', 'Next.js', 'Flutter', 'Spring Boot', 'Django', 'REST APIs'], icon: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5"/>' },
-  { title: 'Bases de datos y servicios', skills: ['PostgreSQL', 'MySQL', 'Supabase'], icon: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/>' }
+  {
+    title: 'Ciberseguridad',
+    skills: ['Seguridad de redes', 'Wireshark', 'Burp Suite', 'OSINT', 'ENS', 'Forense', 'OT/ICS'],
+    skillsEn: ['Network Security', 'Wireshark', 'Burp Suite', 'OSINT', 'Forensics', 'ENS', 'OT/ICS'],
+    icon: '<path d="m12 3 8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'
+  },
+  { title: 'Sistemas y herramientas', skills: ['Windows', 'Windows Server', 'Linux', 'Docker', 'Git', 'Microsoft Office'], icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/>' },
+  { title: 'Programación y scripting', skills: ['Python', 'Bash', 'Java', 'JavaScript', 'SQL'], icon: '<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-12-2 14"/>' },
+  { title: 'Desarrollo de aplicaciones', skills: ['Node.js', 'React', 'Next.js', 'Flutter', 'REST APIs'], icon: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5"/>' },
+  { title: 'Bases de datos', skills: ['PostgreSQL', 'MySQL'], icon: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/>' }
 ];
 
 const output = document.getElementById('terminal-output');
@@ -150,9 +156,10 @@ const sections = {
       <h4 id="technical-skills-heading">Aptitudes técnicas</h4>
       <div class="skills-matrix">${skillGroups.map((group, index) => {
         const gradientId = `skill-category-${index}-gradient`;
+        const skills = i18n.language === 'en' && group.skillsEn ? group.skillsEn : group.skills;
         return `<section class="skill-row" aria-labelledby="skill-category-${index}">
           <div class="skill-category"><svg viewBox="0 0 24 24" fill="none" stroke="url(#${gradientId})" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconGradient(gradientId)}${group.icon}</svg><h5 id="skill-category-${index}">${group.title}</h5></div>
-          <ul class="skill-tokens">${group.skills.map(skill => `<li>${skill}</li>`).join('')}</ul>
+          <ul class="skill-tokens">${skills.map(skill => `<li>${skill}</li>`).join('')}</ul>
         </section>`;
       }).join('')}</div>
     </section>

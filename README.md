@@ -22,7 +22,7 @@ Haz doble clic en `Abrir portfolio.cmd`. También puedes abrir `dist/index.html`
 - Entrada coordinada de la presentación durante la salida de la bienvenida (680 ms), sin mostrar el contenido y volverlo a ocultar; espacio de scrollbar reservado para evitar saltos de ancho.
 - Pantalla de carga con los mismos degradados azules: logo, prompts, cursores, confirmaciones y línea inferior; progreso continuo sincronizado con cada carácter y las pausas entre comandos, y destello tenue al terminar.
 - Footer con divisor azul degradado y brillo tenue, copyright acentuado y texto centrado en escritorio y móvil.
-- Aptitudes técnicas organizadas en filas por las cuatro categorías del CV, con iconos azules y etiquetas legibles.
+- Aptitudes técnicas organizadas en filas por las cinco categorías del CV, con iconos azules y etiquetas legibles.
 - Idiomas como sección abierta debajo de Aptitudes técnicas: español nativo, Cambridge B2 First y C1 Advanced en preparación; emblema oficial de Cambridge presentado como los de Formación.
 - Perfil basado en el CV, el «Acerca de» de LinkedIn y las indicaciones del autor: aprendizaje construyendo sistemas, experiencia en desarrollo y objetivo de especializarse en ciberseguridad, con todos los párrafos en el mismo tono.
 - Respeto de movimiento reducido, navegación por teclado y dispositivos táctiles.
